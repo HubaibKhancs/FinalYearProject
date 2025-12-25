@@ -1,0 +1,385 @@
+// Clean placeholder image without text - simple gray pattern
+const FALLBACK_IMAGE = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRjNGNEY2Ii8+PHBhdGggZD0iTTAgMEg0MDBWNDAwSDBWMFoiIGZpbGw9IiNFRUZFRkYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxODAiIHI9IjQwIiBmaWxsPSIjRDVEMUQ2Ii8+PHBhdGggZD0iTTE2MCAyMDBIMjQwVjIyMEgxNjBWMjAwWiIgZmlsbD0iI0Q1RDFENiIvPjwvc3ZnPg==';
+
+// Groceries Category Navigation Tiles
+export const groceriesCategories = [
+  {
+    id: 'fresh-produce',
+    name: 'Fresh Produce',
+    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80',
+    slug: 'fresh-produce',
+  },
+  {
+    id: 'dairy-eggs',
+    name: 'Dairy & Eggs',
+    image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80',
+    slug: 'dairy-eggs',
+  },
+  {
+    id: 'meat-seafood',
+    name: 'Meat & Seafood',
+    image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=400&q=80',
+    slug: 'meat-seafood',
+  },
+  {
+    id: 'bakery',
+    name: 'Bakery',
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80',
+    slug: 'bakery',
+  },
+  {
+    id: 'beverages',
+    name: 'Beverages',
+    image: 'https://images.unsplash.com/photo-1544145945-f90425340c85?auto=format&fit=crop&w=400&q=80',
+    slug: 'beverages',
+  },
+  {
+    id: 'snacks-sweets',
+    name: 'Snacks & Sweets',
+    image: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=400&q=80',
+    slug: 'snacks-sweets',
+  },
+];
+
+// Groceries Subcategories
+export const groceriesSubcategories = [
+  { id: 'fresh-produce', name: 'Fresh Produce', count: 1456 },
+  { id: 'dairy-eggs', name: 'Dairy & Eggs', count: 987 },
+  { id: 'meat-seafood', name: 'Meat & Seafood', count: 756 },
+  { id: 'bakery', name: 'Bakery', count: 543 },
+  { id: 'beverages', name: 'Beverages', count: 1234 },
+  { id: 'snacks-sweets', name: 'Snacks & Sweets', count: 1123 },
+];
+
+// Pakistan Locations (shared)
+export const pakistanLocations = {
+  provinces: [
+    { id: 'punjab', name: 'Punjab', cities: ['Lahore', 'Karachi', 'Islamabad', 'Faisalabad', 'Rawalpindi', 'Multan', 'Gujranwala', 'Sialkot'] },
+    { id: 'sindh', name: 'Sindh', cities: ['Karachi', 'Hyderabad', 'Sukkur', 'Larkana', 'Nawabshah'] },
+    { id: 'khyber-pakhtunkhwa', name: 'Khyber Pakhtunkhwa', cities: ['Peshawar', 'Mardan', 'Abbottabad', 'Swat', 'Kohat', 'Buner'] },
+    { id: 'balochistan', name: 'Balochistan', cities: ['Quetta', 'Turbat', 'Khuzdar', 'Gwadar'] },
+    { id: 'islamabad', name: 'Islamabad Capital Territory', cities: ['Islamabad'] },
+    { id: 'azad-kashmir', name: 'Azad Kashmir', cities: ['Muzaffarabad', 'Mirpur', 'Kotli'] },
+    { id: 'gilgit-baltistan', name: 'Gilgit Baltistan', cities: ['Gilgit', 'Skardu', 'Hunza'] },
+  ],
+};
+
+// Dummy Seller Data (shared)
+export const dummySellers = [
+  {
+    id: 'seller-1',
+    name: 'Ahmed Ali',
+    profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+    rating: 4.8,
+    totalSales: 45,
+    memberSince: '2022',
+    verified: true,
+  },
+  {
+    id: 'seller-2',
+    name: 'Fatima Khan',
+    profileImage: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+    rating: 4.6,
+    totalSales: 32,
+    memberSince: '2021',
+    verified: true,
+  },
+  {
+    id: 'seller-3',
+    name: 'Hassan Malik',
+    profileImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+    rating: 4.9,
+    totalSales: 78,
+    memberSince: '2020',
+    verified: true,
+  },
+  {
+    id: 'seller-4',
+    name: 'Sara Ahmed',
+    profileImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80',
+    rating: 4.7,
+    totalSales: 56,
+    memberSince: '2021',
+    verified: false,
+  },
+];
+
+// Dummy Groceries Products
+export const groceriesProducts = [
+  {
+    id: 'gr-1',
+    title: 'Fresh Vegetables Bundle - Mixed Seasonal',
+    price: 800,
+    description: 'Fresh seasonal vegetables bundle. Locally sourced. Perfect for daily cooking.',
+    fullDescription: 'Fresh bundle of seasonal vegetables including tomatoes, onions, potatoes, and seasonal greens. Locally sourced from trusted farmers. Perfect for daily cooking and meal preparation. Freshly harvested and delivered.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.7,
+    reviews: 234,
+    category: 'fresh-produce',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-15',
+  },
+  {
+    id: 'gr-2',
+    title: 'Fresh Milk - 1 Liter - Farm Fresh',
+    price: 180,
+    description: 'Fresh farm milk. High quality. Delivered daily.',
+    fullDescription: 'Fresh farm milk delivered daily. High quality and nutritious. Perfect for families. 1 liter pack. Stored and transported under proper conditions to maintain freshness.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.6,
+    reviews: 189,
+    category: 'dairy-eggs',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-10',
+  },
+  {
+    id: 'gr-3',
+    title: 'Fresh Chicken - Whole - 1kg',
+    price: 450,
+    description: 'Fresh whole chicken. Halal certified. Perfect for cooking.',
+    fullDescription: 'Fresh whole chicken, halal certified. Perfect for roasting, grilling, or curry. 1kg weight. Stored at proper temperature. Delivered fresh for best quality and taste.',
+    location: 'Islamabad, ICT',
+    province: 'Islamabad Capital Territory',
+    city: 'Islamabad',
+    images: [
+      'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.8,
+    reviews: 156,
+    category: 'meat-seafood',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-12',
+  },
+  {
+    id: 'gr-4',
+    title: 'Fresh Bread - White Loaf - 500g',
+    price: 120,
+    description: 'Freshly baked white bread. Soft and delicious. Baked daily.',
+    fullDescription: 'Freshly baked white bread loaf, 500g. Soft, fluffy, and delicious. Baked daily using quality ingredients. Perfect for breakfast, sandwiches, or snacks. Best consumed fresh.',
+    location: 'Faisalabad, Punjab',
+    province: 'Punjab',
+    city: 'Faisalabad',
+    images: [
+      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.5,
+    reviews: 278,
+    category: 'bakery',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-08',
+  },
+  {
+    id: 'gr-5',
+    title: 'Fresh Juice - Orange - 1 Liter',
+    price: 350,
+    description: 'Fresh orange juice. 100% natural. No added sugar.',
+    fullDescription: 'Fresh orange juice, 1 liter. 100% natural with no added sugar or preservatives. Made from fresh oranges. Rich in vitamin C. Perfect for healthy breakfast or refreshment.',
+    location: 'Rawalpindi, Punjab',
+    province: 'Punjab',
+    city: 'Rawalpindi',
+    images: [
+      'https://images.unsplash.com/photo-1544145945-f90425340c85?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1544145945-f90425340c85?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.6,
+    reviews: 134,
+    category: 'beverages',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-05',
+  },
+  {
+    id: 'gr-6',
+    title: 'Mixed Snacks Pack - Assorted',
+    price: 550,
+    description: 'Assorted snacks pack with various flavors. Perfect for snacking.',
+    fullDescription: 'Mixed snacks pack featuring various popular snacks and treats. Includes chips, crackers, and sweet treats. Perfect for parties, gatherings, or daily snacking. Fresh and sealed.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.7,
+    reviews: 267,
+    category: 'snacks-sweets',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-14',
+  },
+  {
+    id: 'gr-7',
+    title: 'Fresh Fruits Bundle - Seasonal Mix',
+    price: 1200,
+    description: 'Fresh seasonal fruits bundle. Sweet and juicy. Perfect for healthy eating.',
+    fullDescription: 'Fresh bundle of seasonal fruits including apples, bananas, oranges, and seasonal favorites. Sweet, juicy, and nutritious. Perfect for healthy snacking and daily fruit intake. Locally sourced.',
+    location: 'Multan, Punjab',
+    province: 'Punjab',
+    city: 'Multan',
+    images: [
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.8,
+    reviews: 198,
+    category: 'fresh-produce',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-11',
+  },
+  {
+    id: 'gr-8',
+    title: 'Fresh Eggs - Farm Eggs - 12 Pieces',
+    price: 250,
+    description: 'Fresh farm eggs. High quality. Perfect for breakfast and cooking.',
+    fullDescription: 'Fresh farm eggs, 12 pieces. High quality and nutritious. Perfect for breakfast, baking, and cooking. Stored properly to maintain freshness. From trusted local farms.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.6,
+    reviews: 312,
+    category: 'dairy-eggs',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-13',
+  },
+  {
+    id: 'gr-9',
+    title: 'Fresh Fish - Whole - 1kg',
+    price: 600,
+    description: 'Fresh whole fish. Perfect for grilling or curry. Delivered fresh.',
+    fullDescription: 'Fresh whole fish, 1kg. Perfect for grilling, frying, or curry. Delivered fresh from local market. Stored at proper temperature. High quality and delicious.',
+    location: 'Islamabad, ICT',
+    province: 'Islamabad Capital Territory',
+    city: 'Islamabad',
+    images: [
+      'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.7,
+    reviews: 145,
+    category: 'meat-seafood',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-16',
+  },
+  {
+    id: 'gr-10',
+    title: 'Fresh Pastries - Assorted - 6 Pieces',
+    price: 450,
+    description: 'Freshly baked assorted pastries. Sweet and delicious. Baked daily.',
+    fullDescription: 'Freshly baked assorted pastries, 6 pieces. Includes various flavors and types. Sweet, flaky, and delicious. Baked daily using quality ingredients. Perfect for breakfast or tea time.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.5,
+    reviews: 223,
+    category: 'bakery',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-15',
+  },
+  {
+    id: 'gr-11',
+    title: 'Soft Drinks - Assorted - 6 Pack',
+    price: 480,
+    description: 'Assorted soft drinks pack. Refreshing beverages. Various flavors.',
+    fullDescription: 'Assorted soft drinks pack with 6 bottles. Includes popular flavors. Refreshing and perfect for parties, gatherings, or daily consumption. Sealed and fresh.',
+    location: 'Buner, Khyber Pakhtunkhwa',
+    province: 'Khyber Pakhtunkhwa',
+    city: 'Buner',
+    images: [
+      'https://images.unsplash.com/photo-1544145945-f90425340c85?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1544145945-f90425340c85?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.4,
+    reviews: 178,
+    category: 'beverages',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-17',
+  },
+  {
+    id: 'gr-12',
+    title: 'Chocolate Box - Assorted - 250g',
+    price: 850,
+    description: 'Premium chocolate box with assorted flavors. Perfect gift or treat.',
+    fullDescription: 'Premium chocolate box with assorted flavors and types. 250g total weight. Perfect for gifting or personal indulgence. High quality chocolates. Sealed and fresh.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.9,
+    reviews: 289,
+    category: 'snacks-sweets',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-18',
+  },
+];
+
+// Sort Options
+export const sortOptions = [
+  { value: 'most-relevant', label: 'Most Relevant' },
+  { value: 'newest', label: 'Newest First' },
+  { value: 'oldest', label: 'Oldest First' },
+  { value: 'lowest-price', label: 'Lowest Price' },
+  { value: 'highest-price', label: 'Highest Price' },
+];
+
+// Helper function to get seller by ID
+export const getSellerById = (sellerId) => {
+  return dummySellers.find(seller => seller.id === sellerId) || dummySellers[0];
+};
+
+// Helper function to get related products
+export const getRelatedProducts = (currentProductId, category, limit = 6) => {
+  return groceriesProducts
+    .filter(p => p.id !== currentProductId && p.category === category)
+    .slice(0, limit);
+};
+
+export { FALLBACK_IMAGE };
+

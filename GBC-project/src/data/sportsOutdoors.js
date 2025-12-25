@@ -1,0 +1,385 @@
+// Clean placeholder image without text - simple gray pattern
+const FALLBACK_IMAGE = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRjNGNEY2Ii8+PHBhdGggZD0iTTAgMEg0MDBWNDAwSDBWMFoiIGZpbGw9IiNFRUZFRkYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxODAiIHI9IjQwIiBmaWxsPSIjRDVEMUQ2Ii8+PHBhdGggZD0iTTE2MCAyMDBIMjQwVjIyMEgxNjBWMjAwWiIgZmlsbD0iI0Q1RDFENiIvPjwvc3ZnPg==';
+
+// Sports & Outdoors Category Navigation Tiles
+export const sportsOutdoorsCategories = [
+  {
+    id: 'fitness-equipment',
+    name: 'Fitness Equipment',
+    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=400&q=80',
+    slug: 'fitness-equipment',
+  },
+  {
+    id: 'outdoor-gear',
+    name: 'Outdoor Gear',
+    image: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80',
+    slug: 'outdoor-gear',
+  },
+  {
+    id: 'team-sports',
+    name: 'Team Sports',
+    image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=400&q=80',
+    slug: 'team-sports',
+  },
+  {
+    id: 'water-sports',
+    name: 'Water Sports',
+    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=80',
+    slug: 'water-sports',
+  },
+  {
+    id: 'camping-hiking',
+    name: 'Camping & Hiking',
+    image: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80',
+    slug: 'camping-hiking',
+  },
+  {
+    id: 'cycling',
+    name: 'Cycling',
+    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=400&q=80',
+    slug: 'cycling',
+  },
+];
+
+// Sports & Outdoors Subcategories
+export const sportsOutdoorsSubcategories = [
+  { id: 'fitness-equipment', name: 'Fitness Equipment', count: 567 },
+  { id: 'outdoor-gear', name: 'Outdoor Gear', count: 432 },
+  { id: 'team-sports', name: 'Team Sports', count: 678 },
+  { id: 'water-sports', name: 'Water Sports', count: 234 },
+  { id: 'camping-hiking', name: 'Camping & Hiking', count: 389 },
+  { id: 'cycling', name: 'Cycling', count: 456 },
+];
+
+// Pakistan Locations (shared)
+export const pakistanLocations = {
+  provinces: [
+    { id: 'punjab', name: 'Punjab', cities: ['Lahore', 'Karachi', 'Islamabad', 'Faisalabad', 'Rawalpindi', 'Multan', 'Gujranwala', 'Sialkot'] },
+    { id: 'sindh', name: 'Sindh', cities: ['Karachi', 'Hyderabad', 'Sukkur', 'Larkana', 'Nawabshah'] },
+    { id: 'khyber-pakhtunkhwa', name: 'Khyber Pakhtunkhwa', cities: ['Peshawar', 'Mardan', 'Abbottabad', 'Swat', 'Kohat', 'Buner'] },
+    { id: 'balochistan', name: 'Balochistan', cities: ['Quetta', 'Turbat', 'Khuzdar', 'Gwadar'] },
+    { id: 'islamabad', name: 'Islamabad Capital Territory', cities: ['Islamabad'] },
+    { id: 'azad-kashmir', name: 'Azad Kashmir', cities: ['Muzaffarabad', 'Mirpur', 'Kotli'] },
+    { id: 'gilgit-baltistan', name: 'Gilgit Baltistan', cities: ['Gilgit', 'Skardu', 'Hunza'] },
+  ],
+};
+
+// Dummy Seller Data (shared)
+export const dummySellers = [
+  {
+    id: 'seller-1',
+    name: 'Ahmed Ali',
+    profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+    rating: 4.8,
+    totalSales: 45,
+    memberSince: '2022',
+    verified: true,
+  },
+  {
+    id: 'seller-2',
+    name: 'Fatima Khan',
+    profileImage: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+    rating: 4.6,
+    totalSales: 32,
+    memberSince: '2021',
+    verified: true,
+  },
+  {
+    id: 'seller-3',
+    name: 'Hassan Malik',
+    profileImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+    rating: 4.9,
+    totalSales: 78,
+    memberSince: '2020',
+    verified: true,
+  },
+  {
+    id: 'seller-4',
+    name: 'Sara Ahmed',
+    profileImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80',
+    rating: 4.7,
+    totalSales: 56,
+    memberSince: '2021',
+    verified: false,
+  },
+];
+
+// Dummy Sports & Outdoors Products
+export const sportsOutdoorsProducts = [
+  {
+    id: 'so-1',
+    title: 'Adjustable Dumbbell Set - 2x 20kg',
+    price: 25000,
+    description: 'Professional adjustable dumbbell set. Perfect for home gym. Excellent condition.',
+    fullDescription: 'High-quality adjustable dumbbell set with 2x 20kg capacity. Easy to adjust weight settings. Perfect for home workouts and strength training. In excellent condition with minimal wear. Includes storage rack.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: true,
+    rating: 4.7,
+    reviews: 89,
+    category: 'fitness-equipment',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-15',
+  },
+  {
+    id: 'so-2',
+    title: 'Tent - 4 Person Camping Tent',
+    price: 18000,
+    description: 'Spacious 4-person camping tent. Waterproof and easy to set up. Good condition.',
+    fullDescription: 'Durable 4-person camping tent with waterproof coating. Easy to set up and take down. Includes rainfly and carrying bag. Perfect for family camping trips. In good condition with normal wear.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: false,
+    rating: 4.5,
+    reviews: 67,
+    category: 'camping-hiking',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-10',
+  },
+  {
+    id: 'so-3',
+    title: 'Football - Professional Match Ball',
+    price: 3500,
+    description: 'Professional quality football. Perfect for matches and training. Brand new.',
+    fullDescription: 'Professional quality football designed for matches and training. Made from premium materials for durability and performance. Brand new, never used. Official size and weight. Perfect for serious players.',
+    location: 'Islamabad, ICT',
+    province: 'Islamabad Capital Territory',
+    city: 'Islamabad',
+    images: [
+      'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.8,
+    reviews: 112,
+    category: 'team-sports',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-12',
+  },
+  {
+    id: 'so-4',
+    title: 'Yoga Mat - Premium Non-Slip',
+    price: 2500,
+    description: 'High-quality yoga mat with non-slip surface. Perfect for yoga and exercise.',
+    fullDescription: 'Premium yoga mat with non-slip surface for safety during practice. Extra thick for comfort and joint protection. Easy to clean and carry. Perfect for yoga, pilates, and floor exercises. Brand new, sealed.',
+    location: 'Faisalabad, Punjab',
+    province: 'Punjab',
+    city: 'Faisalabad',
+    images: [
+      'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.6,
+    reviews: 145,
+    category: 'fitness-equipment',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-08',
+  },
+  {
+    id: 'so-5',
+    title: 'Mountain Bike - 21 Speed',
+    price: 45000,
+    description: 'Quality mountain bike with 21-speed gears. Perfect for trails and commuting.',
+    fullDescription: 'Durable mountain bike with 21-speed gear system. Features front suspension, disc brakes, and sturdy frame. Perfect for mountain trails and daily commuting. In good condition with normal wear. Includes basic accessories.',
+    location: 'Rawalpindi, Punjab',
+    province: 'Punjab',
+    city: 'Rawalpindi',
+    images: [
+      'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: false,
+    rating: 4.5,
+    reviews: 78,
+    category: 'cycling',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-05',
+  },
+  {
+    id: 'so-6',
+    title: 'Backpack - Hiking Backpack 40L',
+    price: 5500,
+    description: 'Spacious hiking backpack with multiple compartments. Perfect for outdoor adventures.',
+    fullDescription: 'Durable 40-liter hiking backpack with multiple compartments and pockets. Features padded shoulder straps and back support. Perfect for day hikes and outdoor adventures. Water-resistant material. Brand new, sealed.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.7,
+    reviews: 156,
+    category: 'outdoor-gear',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-14',
+  },
+  {
+    id: 'so-7',
+    title: 'Treadmill - Electric with Incline',
+    price: 85000,
+    description: 'Professional treadmill with incline feature. Perfect for home gym. Good condition.',
+    fullDescription: 'Electric treadmill with adjustable incline and speed settings. Features LCD display showing time, distance, speed, and calories. Perfect for home gym setup. In good working condition with minor wear.',
+    location: 'Multan, Punjab',
+    province: 'Punjab',
+    city: 'Multan',
+    images: [
+      'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: false,
+    rating: 4.6,
+    reviews: 67,
+    category: 'fitness-equipment',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-11',
+  },
+  {
+    id: 'so-8',
+    title: 'Swimming Goggles - Anti-Fog',
+    price: 1500,
+    description: 'Professional swimming goggles with anti-fog coating. Perfect for water sports.',
+    fullDescription: 'High-quality swimming goggles with anti-fog coating for clear vision underwater. Comfortable fit with adjustable straps. Perfect for swimming, water polo, and other water sports. Brand new, sealed.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.5,
+    reviews: 234,
+    category: 'water-sports',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-13',
+  },
+  {
+    id: 'so-9',
+    title: 'Basketball - Official Size',
+    price: 2800,
+    description: 'Official size basketball. Perfect for court play. Brand new.',
+    fullDescription: 'Official size and weight basketball designed for court play. Made from premium materials for durability and grip. Brand new, never used. Perfect for serious players and teams.',
+    location: 'Islamabad, ICT',
+    province: 'Islamabad Capital Territory',
+    city: 'Islamabad',
+    images: [
+      'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.7,
+    reviews: 89,
+    category: 'team-sports',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-16',
+  },
+  {
+    id: 'so-10',
+    title: 'Sleeping Bag - 3 Season',
+    price: 6500,
+    description: 'Warm 3-season sleeping bag. Perfect for camping. Excellent condition.',
+    fullDescription: 'High-quality 3-season sleeping bag suitable for spring, summer, and fall camping. Features synthetic insulation for warmth and comfort. Compact and lightweight for easy packing. In excellent condition.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: false,
+    rating: 4.6,
+    reviews: 123,
+    category: 'camping-hiking',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-15',
+  },
+  {
+    id: 'so-11',
+    title: 'Resistance Bands Set - 5 Pieces',
+    price: 1800,
+    description: 'Complete resistance bands set with different resistance levels. Perfect for workouts.',
+    fullDescription: 'Complete resistance bands set with 5 bands of different resistance levels. Includes handles and door anchor. Perfect for full-body workouts at home or gym. Brand new, sealed in carrying bag.',
+    location: 'Buner, Khyber Pakhtunkhwa',
+    province: 'Khyber Pakhtunkhwa',
+    city: 'Buner',
+    images: [
+      'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.5,
+    reviews: 178,
+    category: 'fitness-equipment',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-17',
+  },
+  {
+    id: 'so-12',
+    title: 'Cycling Helmet - Safety Certified',
+    price: 4500,
+    description: 'Safety-certified cycling helmet. Adjustable fit. Brand new.',
+    fullDescription: 'Safety-certified cycling helmet with adjustable fit system. Features ventilation for comfort and safety standards compliance. Perfect for road cycling and mountain biking. Brand new, sealed.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.8,
+    reviews: 267,
+    category: 'cycling',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-18',
+  },
+];
+
+// Sort Options
+export const sortOptions = [
+  { value: 'most-relevant', label: 'Most Relevant' },
+  { value: 'newest', label: 'Newest First' },
+  { value: 'oldest', label: 'Oldest First' },
+  { value: 'lowest-price', label: 'Lowest Price' },
+  { value: 'highest-price', label: 'Highest Price' },
+];
+
+// Helper function to get seller by ID
+export const getSellerById = (sellerId) => {
+  return dummySellers.find(seller => seller.id === sellerId) || dummySellers[0];
+};
+
+// Helper function to get related products
+export const getRelatedProducts = (currentProductId, category, limit = 6) => {
+  return sportsOutdoorsProducts
+    .filter(p => p.id !== currentProductId && p.category === category)
+    .slice(0, limit);
+};
+
+export { FALLBACK_IMAGE };
+

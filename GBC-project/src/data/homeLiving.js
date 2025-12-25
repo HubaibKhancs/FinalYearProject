@@ -1,0 +1,386 @@
+// Clean placeholder image without text - simple gray pattern
+const FALLBACK_IMAGE = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRjNGNEY2Ii8+PHBhdGggZD0iTTAgMEg0MDBWNDAwSDBWMFoiIGZpbGw9IiNFRUZFRkYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxODAiIHI9IjQwIiBmaWxsPSIjRDVEMUQ2Ii8+PHBhdGggZD0iTTE2MCAyMDBIMjQwVjIyMEgxNjBWMjAwWiIgZmlsbD0iI0Q1RDFENiIvPjwvc3ZnPg==';
+
+// Home & Living Category Navigation Tiles
+export const homeLivingCategories = [
+  {
+    id: 'furniture',
+    name: 'Furniture',
+    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80',
+    slug: 'furniture',
+  },
+  {
+    id: 'home-decor',
+    name: 'Home Decor',
+    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=400&q=80',
+    slug: 'home-decor',
+  },
+  {
+    id: 'kitchen-dining',
+    name: 'Kitchen & Dining',
+    image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=400&q=80',
+    slug: 'kitchen-dining',
+  },
+  {
+    id: 'bedding-bath',
+    name: 'Bedding & Bath',
+    image: 'https://images.unsplash.com/photo-1631889993951-fc3eead8a93b?auto=format&fit=crop&w=400&q=80',
+    slug: 'bedding-bath',
+  },
+  {
+    id: 'storage-organization',
+    name: 'Storage & Organization',
+    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=400&q=80',
+    slug: 'storage-organization',
+  },
+  {
+    id: 'lighting',
+    name: 'Lighting',
+    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=400&q=80',
+    slug: 'lighting',
+  },
+];
+
+// Home & Living Subcategories
+export const homeLivingSubcategories = [
+  { id: 'furniture', name: 'Furniture', count: 892 },
+  { id: 'home-decor', name: 'Home Decor', count: 1245 },
+  { id: 'kitchen-dining', name: 'Kitchen & Dining', count: 678 },
+  { id: 'bedding-bath', name: 'Bedding & Bath', count: 567 },
+  { id: 'storage-organization', name: 'Storage & Organization', count: 456 },
+  { id: 'lighting', name: 'Lighting', count: 389 },
+];
+
+// Pakistan Locations (shared)
+export const pakistanLocations = {
+  provinces: [
+    { id: 'punjab', name: 'Punjab', cities: ['Lahore', 'Karachi', 'Islamabad', 'Faisalabad', 'Rawalpindi', 'Multan', 'Gujranwala', 'Sialkot'] },
+    { id: 'sindh', name: 'Sindh', cities: ['Karachi', 'Hyderabad', 'Sukkur', 'Larkana', 'Nawabshah'] },
+    { id: 'khyber-pakhtunkhwa', name: 'Khyber Pakhtunkhwa', cities: ['Peshawar', 'Mardan', 'Abbottabad', 'Swat', 'Kohat', 'Buner'] },
+    { id: 'balochistan', name: 'Balochistan', cities: ['Quetta', 'Turbat', 'Khuzdar', 'Gwadar'] },
+    { id: 'islamabad', name: 'Islamabad Capital Territory', cities: ['Islamabad'] },
+    { id: 'azad-kashmir', name: 'Azad Kashmir', cities: ['Muzaffarabad', 'Mirpur', 'Kotli'] },
+    { id: 'gilgit-baltistan', name: 'Gilgit Baltistan', cities: ['Gilgit', 'Skardu', 'Hunza'] },
+  ],
+};
+
+// Dummy Seller Data (shared)
+export const dummySellers = [
+  {
+    id: 'seller-1',
+    name: 'Ahmed Ali',
+    profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+    rating: 4.8,
+    totalSales: 45,
+    memberSince: '2022',
+    verified: true,
+  },
+  {
+    id: 'seller-2',
+    name: 'Fatima Khan',
+    profileImage: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+    rating: 4.6,
+    totalSales: 32,
+    memberSince: '2021',
+    verified: true,
+  },
+  {
+    id: 'seller-3',
+    name: 'Hassan Malik',
+    profileImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+    rating: 4.9,
+    totalSales: 78,
+    memberSince: '2020',
+    verified: true,
+  },
+  {
+    id: 'seller-4',
+    name: 'Sara Ahmed',
+    profileImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80',
+    rating: 4.7,
+    totalSales: 56,
+    memberSince: '2021',
+    verified: false,
+  },
+];
+
+// Dummy Home & Living Products
+export const homeLivingProducts = [
+  {
+    id: 'hl-1',
+    title: 'Modern Sofa Set - 3 Seater with Ottoman',
+    price: 85000,
+    description: 'Contemporary sofa set in excellent condition. Perfect for modern living rooms. Comfortable and stylish.',
+    fullDescription: 'Beautiful modern sofa set featuring a 3-seater sofa and matching ottoman. Upholstered in premium fabric, this set is in excellent condition with minimal wear. Perfect for contemporary living spaces. The sofa features comfortable cushions and sturdy construction. Moving sale - must sell quickly.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: true,
+    rating: 4.7,
+    reviews: 89,
+    category: 'furniture',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-15',
+  },
+  {
+    id: 'hl-2',
+    title: 'Dining Table Set - 6 Seater with Chairs',
+    price: 65000,
+    description: 'Solid wood dining table set. Perfect for family gatherings. Excellent condition.',
+    fullDescription: 'Beautiful solid wood dining table set that seats 6 people comfortably. Includes table and 6 matching chairs. The set is in excellent condition with only minor wear. Perfect for family dinners and entertaining guests. Moving sale.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: false,
+    rating: 4.5,
+    reviews: 67,
+    category: 'kitchen-dining',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-10',
+  },
+  {
+    id: 'hl-3',
+    title: 'Queen Size Bed Frame with Headboard',
+    price: 45000,
+    description: 'Modern bed frame with upholstered headboard. Like new condition.',
+    fullDescription: 'Stylish queen size bed frame with elegant upholstered headboard. Modern design that complements any bedroom decor. In like new condition with minimal use. Easy to assemble. Perfect for master bedrooms.',
+    location: 'Islamabad, ICT',
+    province: 'Islamabad Capital Territory',
+    city: 'Islamabad',
+    images: [
+      'https://images.unsplash.com/photo-1631889993951-fc3eead8a93b?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1631889993951-fc3eead8a93b?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: true,
+    rating: 4.8,
+    reviews: 112,
+    category: 'furniture',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-12',
+  },
+  {
+    id: 'hl-4',
+    title: 'Decorative Wall Art Set - 3 Pieces',
+    price: 8500,
+    description: 'Beautiful wall art collection. Perfect for home decoration. Brand new.',
+    fullDescription: 'Set of 3 beautifully designed wall art pieces. Modern abstract designs that add elegance to any room. Brand new, never used. Perfect for living rooms, bedrooms, or hallways. Ready to hang.',
+    location: 'Faisalabad, Punjab',
+    province: 'Punjab',
+    city: 'Faisalabad',
+    images: [
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.6,
+    reviews: 45,
+    category: 'home-decor',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-08',
+  },
+  {
+    id: 'hl-5',
+    title: 'Premium Bedding Set - Queen Size',
+    price: 12000,
+    description: 'Luxury bedding set with pillowcases and duvet cover. Brand new, sealed.',
+    fullDescription: 'Premium quality bedding set for queen size bed. Includes fitted sheet, flat sheet, 2 pillowcases, and duvet cover. Made from high-quality cotton blend for comfort. Brand new, sealed in original packaging. Available in multiple colors.',
+    location: 'Rawalpindi, Punjab',
+    province: 'Punjab',
+    city: 'Rawalpindi',
+    images: [
+      'https://images.unsplash.com/photo-1631889993951-fc3eead8a93b?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1631889993951-fc3eead8a93b?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.4,
+    reviews: 78,
+    category: 'bedding-bath',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-05',
+  },
+  {
+    id: 'hl-6',
+    title: 'Modern Pendant Light - Industrial Style',
+    price: 5500,
+    description: 'Stylish pendant light fixture. Perfect for kitchen or dining area. Brand new.',
+    fullDescription: 'Modern industrial-style pendant light fixture. Perfect for kitchen islands, dining tables, or entryways. Features adjustable height and dimmable LED bulb. Brand new, includes all mounting hardware and instructions.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.7,
+    reviews: 56,
+    category: 'lighting',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-14',
+  },
+  {
+    id: 'hl-7',
+    title: 'Storage Cabinet - 5 Drawer',
+    price: 25000,
+    description: 'Spacious storage cabinet with 5 drawers. Perfect for organizing. Good condition.',
+    fullDescription: 'Large storage cabinet with 5 spacious drawers. Perfect for organizing clothes, linens, or office supplies. Made from durable materials. In good condition with minor wear. Easy to assemble.',
+    location: 'Multan, Punjab',
+    province: 'Punjab',
+    city: 'Multan',
+    images: [
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: false,
+    rating: 4.5,
+    reviews: 34,
+    category: 'storage-organization',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-11',
+  },
+  {
+    id: 'hl-8',
+    title: 'Kitchen Cookware Set - 10 Pieces',
+    price: 15000,
+    description: 'Complete cookware set with non-stick coating. Perfect for home cooking.',
+    fullDescription: 'Complete 10-piece cookware set featuring non-stick coating. Includes various sized pots and pans. Perfect for everyday cooking. In excellent condition with minimal use. All pieces included.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: false,
+    rating: 4.6,
+    reviews: 89,
+    category: 'kitchen-dining',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-13',
+  },
+  {
+    id: 'hl-9',
+    title: 'Area Rug - 8x10 Feet',
+    price: 18000,
+    description: 'Beautiful area rug for living room. Soft and comfortable. Good condition.',
+    fullDescription: 'Large area rug measuring 8x10 feet. Soft and comfortable underfoot. Beautiful pattern that complements various decor styles. In good condition with normal wear. Perfect for living rooms or bedrooms.',
+    location: 'Islamabad, ICT',
+    province: 'Islamabad Capital Territory',
+    city: 'Islamabad',
+    images: [
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: true,
+    rating: 4.7,
+    reviews: 67,
+    category: 'home-decor',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-16',
+  },
+  {
+    id: 'hl-10',
+    title: 'Bath Towel Set - 6 Pieces',
+    price: 4500,
+    description: 'Premium bath towels. Soft and absorbent. Brand new, sealed.',
+    fullDescription: 'Set of 6 premium bath towels. Made from high-quality cotton for softness and absorbency. Brand new, sealed in original packaging. Available in multiple colors. Perfect for bathrooms.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1631889993951-fc3eead8a93b?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1631889993951-fc3eead8a93b?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.5,
+    reviews: 123,
+    category: 'bedding-bath',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-15',
+  },
+  {
+    id: 'hl-11',
+    title: 'Table Lamp Set - 2 Pieces',
+    price: 6500,
+    description: 'Elegant table lamps with fabric shades. Perfect for bedside tables.',
+    fullDescription: 'Set of 2 elegant table lamps with beautiful fabric shades. Perfect for bedside tables or living room. Includes LED bulbs. Brand new, ready to use. Modern design that complements any decor.',
+    location: 'Buner, Khyber Pakhtunkhwa',
+    province: 'Khyber Pakhtunkhwa',
+    city: 'Buner',
+    images: [
+      'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.6,
+    reviews: 45,
+    category: 'lighting',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-17',
+  },
+  {
+    id: 'hl-12',
+    title: 'Wardrobe - 6 Door with Mirror',
+    price: 75000,
+    description: 'Large wardrobe with 6 doors and full-length mirror. Excellent condition.',
+    fullDescription: 'Spacious wardrobe with 6 doors and full-length mirror. Perfect for storing clothes and accessories. Made from quality materials. In excellent condition with minimal wear. Easy to assemble.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80',
+    condition: 'Used',
+    featured: true,
+    rating: 4.8,
+    reviews: 98,
+    category: 'furniture',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-18',
+  },
+];
+
+// Sort Options
+export const sortOptions = [
+  { value: 'most-relevant', label: 'Most Relevant' },
+  { value: 'newest', label: 'Newest First' },
+  { value: 'oldest', label: 'Oldest First' },
+  { value: 'lowest-price', label: 'Lowest Price' },
+  { value: 'highest-price', label: 'Highest Price' },
+];
+
+// Helper function to get seller by ID
+export const getSellerById = (sellerId) => {
+  return dummySellers.find(seller => seller.id === sellerId) || dummySellers[0];
+};
+
+// Helper function to get related products
+export const getRelatedProducts = (currentProductId, category, limit = 6) => {
+  return homeLivingProducts
+    .filter(p => p.id !== currentProductId && p.category === category)
+    .slice(0, limit);
+};
+
+export { FALLBACK_IMAGE };
+

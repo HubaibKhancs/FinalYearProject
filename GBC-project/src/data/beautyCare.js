@@ -1,0 +1,385 @@
+// Clean placeholder image without text - simple gray pattern
+const FALLBACK_IMAGE = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRjNGNEY2Ii8+PHBhdGggZD0iTTAgMEg0MDBWNDAwSDBWMFoiIGZpbGw9IiNFRUZFRkYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxODAiIHI9IjQwIiBmaWxsPSIjRDVEMUQ2Ii8+PHBhdGggZD0iTTE2MCAyMDBIMjQwVjIyMEgxNjBWMjAwWiIgZmlsbD0iI0Q1RDFENiIvPjwvc3ZnPg==';
+
+// Beauty & Care Category Navigation Tiles
+export const beautyCareCategories = [
+  {
+    id: 'skincare',
+    name: 'Skincare',
+    image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80',
+    slug: 'skincare',
+  },
+  {
+    id: 'makeup',
+    name: 'Makeup',
+    image: 'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=400&q=80',
+    slug: 'makeup',
+  },
+  {
+    id: 'hair-care',
+    name: 'Hair Care',
+    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80',
+    slug: 'hair-care',
+  },
+  {
+    id: 'fragrances',
+    name: 'Fragrances',
+    image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=400&q=80',
+    slug: 'fragrances',
+  },
+  {
+    id: 'personal-care',
+    name: 'Personal Care',
+    image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c7dd00b?auto=format&fit=crop&w=400&q=80',
+    slug: 'personal-care',
+  },
+  {
+    id: 'health-wellness',
+    name: 'Health & Wellness',
+    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=400&q=80',
+    slug: 'health-wellness',
+  },
+];
+
+// Beauty & Care Subcategories
+export const beautyCareSubcategories = [
+  { id: 'skincare', name: 'Skincare', count: 1234 },
+  { id: 'makeup', name: 'Makeup', count: 987 },
+  { id: 'hair-care', name: 'Hair Care', count: 756 },
+  { id: 'fragrances', name: 'Fragrances', count: 543 },
+  { id: 'personal-care', name: 'Personal Care', count: 678 },
+  { id: 'health-wellness', name: 'Health & Wellness', count: 432 },
+];
+
+// Pakistan Locations (shared)
+export const pakistanLocations = {
+  provinces: [
+    { id: 'punjab', name: 'Punjab', cities: ['Lahore', 'Karachi', 'Islamabad', 'Faisalabad', 'Rawalpindi', 'Multan', 'Gujranwala', 'Sialkot'] },
+    { id: 'sindh', name: 'Sindh', cities: ['Karachi', 'Hyderabad', 'Sukkur', 'Larkana', 'Nawabshah'] },
+    { id: 'khyber-pakhtunkhwa', name: 'Khyber Pakhtunkhwa', cities: ['Peshawar', 'Mardan', 'Abbottabad', 'Swat', 'Kohat', 'Buner'] },
+    { id: 'balochistan', name: 'Balochistan', cities: ['Quetta', 'Turbat', 'Khuzdar', 'Gwadar'] },
+    { id: 'islamabad', name: 'Islamabad Capital Territory', cities: ['Islamabad'] },
+    { id: 'azad-kashmir', name: 'Azad Kashmir', cities: ['Muzaffarabad', 'Mirpur', 'Kotli'] },
+    { id: 'gilgit-baltistan', name: 'Gilgit Baltistan', cities: ['Gilgit', 'Skardu', 'Hunza'] },
+  ],
+};
+
+// Dummy Seller Data (shared)
+export const dummySellers = [
+  {
+    id: 'seller-1',
+    name: 'Ahmed Ali',
+    profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+    rating: 4.8,
+    totalSales: 45,
+    memberSince: '2022',
+    verified: true,
+  },
+  {
+    id: 'seller-2',
+    name: 'Fatima Khan',
+    profileImage: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+    rating: 4.6,
+    totalSales: 32,
+    memberSince: '2021',
+    verified: true,
+  },
+  {
+    id: 'seller-3',
+    name: 'Hassan Malik',
+    profileImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+    rating: 4.9,
+    totalSales: 78,
+    memberSince: '2020',
+    verified: true,
+  },
+  {
+    id: 'seller-4',
+    name: 'Sara Ahmed',
+    profileImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80',
+    rating: 4.7,
+    totalSales: 56,
+    memberSince: '2021',
+    verified: false,
+  },
+];
+
+// Dummy Beauty & Care Products
+export const beautyCareProducts = [
+  {
+    id: 'bc-1',
+    title: 'Vitamin C Serum - 30ml - Brightening & Anti-Aging',
+    price: 2500,
+    description: 'Premium vitamin C serum for brightening and anti-aging. Brand new, sealed.',
+    fullDescription: 'High-quality vitamin C serum with 20% L-ascorbic acid. Formulated to brighten skin, reduce dark spots, and fight signs of aging. Suitable for all skin types. Brand new, sealed in original packaging. Made with natural ingredients.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.8,
+    reviews: 234,
+    category: 'skincare',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-15',
+  },
+  {
+    id: 'bc-2',
+    title: 'Makeup Brush Set - 12 Pieces Professional',
+    price: 3500,
+    description: 'Professional makeup brush set with carrying case. Perfect for makeup artists.',
+    fullDescription: 'Complete 12-piece professional makeup brush set. Includes brushes for foundation, concealer, eyeshadow, blush, and more. Made from synthetic bristles. Comes with carrying case. Brand new, sealed.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.6,
+    reviews: 189,
+    category: 'makeup',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-10',
+  },
+  {
+    id: 'bc-3',
+    title: 'Hair Care Shampoo & Conditioner Set - 500ml Each',
+    price: 1800,
+    description: 'Premium hair care set for all hair types. Nourishing and hydrating formula.',
+    fullDescription: 'Complete hair care set including shampoo and conditioner, 500ml each. Formulated with natural ingredients to nourish and hydrate hair. Suitable for all hair types. Brand new, sealed.',
+    location: 'Islamabad, ICT',
+    province: 'Islamabad Capital Territory',
+    city: 'Islamabad',
+    images: [
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.7,
+    reviews: 156,
+    category: 'hair-care',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-12',
+  },
+  {
+    id: 'bc-4',
+    title: 'Perfume - Designer Fragrance 100ml',
+    price: 8500,
+    description: 'Luxury designer perfume. Long-lasting fragrance. Brand new, sealed box.',
+    fullDescription: 'Premium designer perfume in 100ml bottle. Long-lasting fragrance with elegant notes. Perfect for special occasions. Brand new, sealed in original packaging with box. Authentic product.',
+    location: 'Faisalabad, Punjab',
+    province: 'Punjab',
+    city: 'Faisalabad',
+    images: [
+      'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.9,
+    reviews: 278,
+    category: 'fragrances',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-08',
+  },
+  {
+    id: 'bc-5',
+    title: 'Electric Toothbrush - Rechargeable',
+    price: 4500,
+    description: 'Advanced electric toothbrush with multiple modes. Brand new, sealed.',
+    fullDescription: 'Premium electric toothbrush with multiple cleaning modes. Rechargeable battery with long-lasting power. Includes multiple brush heads. Perfect for maintaining oral hygiene. Brand new, sealed in original packaging.',
+    location: 'Rawalpindi, Punjab',
+    province: 'Punjab',
+    city: 'Rawalpindi',
+    images: [
+      'https://images.unsplash.com/photo-1608248543803-ba4f8c7dd00b?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c7dd00b?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.5,
+    reviews: 134,
+    category: 'personal-care',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-05',
+  },
+  {
+    id: 'bc-6',
+    title: 'Multivitamin Supplements - 60 Tablets',
+    price: 2200,
+    description: 'Complete multivitamin supplement for daily health. Brand new, sealed.',
+    fullDescription: 'Comprehensive multivitamin supplement with essential vitamins and minerals. Supports overall health and wellness. 60 tablets per bottle. Brand new, sealed. Suitable for adults.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.6,
+    reviews: 267,
+    category: 'health-wellness',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-14',
+  },
+  {
+    id: 'bc-7',
+    title: 'Face Moisturizer - SPF 30 - 50ml',
+    price: 1800,
+    description: 'Daily face moisturizer with SPF protection. Lightweight and non-greasy.',
+    fullDescription: 'Daily face moisturizer with SPF 30 protection. Lightweight formula that absorbs quickly without leaving greasy residue. Suitable for all skin types. Provides hydration and sun protection. Brand new, sealed.',
+    location: 'Multan, Punjab',
+    province: 'Punjab',
+    city: 'Multan',
+    images: [
+      'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.7,
+    reviews: 198,
+    category: 'skincare',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-11',
+  },
+  {
+    id: 'bc-8',
+    title: 'Lipstick Set - 6 Shades',
+    price: 2800,
+    description: 'Beautiful lipstick set with 6 different shades. Long-lasting formula.',
+    fullDescription: 'Complete lipstick set featuring 6 popular shades. Long-lasting formula that doesn\'t smudge. Perfect for creating various looks. Brand new, sealed in elegant packaging. Great gift option.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.8,
+    reviews: 312,
+    category: 'makeup',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-13',
+  },
+  {
+    id: 'bc-9',
+    title: 'Hair Styling Tool - Professional Hair Dryer',
+    price: 5500,
+    description: 'Professional hair dryer with multiple heat settings. Brand new.',
+    fullDescription: 'Professional-grade hair dryer with multiple heat and speed settings. Features ionic technology for faster drying and reduced frizz. Includes concentrator nozzle and diffuser attachment. Brand new, sealed.',
+    location: 'Islamabad, ICT',
+    province: 'Islamabad Capital Territory',
+    city: 'Islamabad',
+    images: [
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.6,
+    reviews: 145,
+    category: 'hair-care',
+    sellerId: 'seller-1',
+    postedDate: '2024-01-16',
+  },
+  {
+    id: 'bc-10',
+    title: 'Body Lotion - 500ml - Hydrating',
+    price: 1200,
+    description: 'Rich hydrating body lotion. Keeps skin soft and moisturized. Brand new.',
+    fullDescription: 'Rich and hydrating body lotion in 500ml bottle. Formulated to keep skin soft, smooth, and moisturized. Absorbs quickly without greasy feel. Suitable for all skin types. Brand new, sealed.',
+    location: 'Lahore, Punjab',
+    province: 'Punjab',
+    city: 'Lahore',
+    images: [
+      'https://images.unsplash.com/photo-1608248543803-ba4f8c7dd00b?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c7dd00b?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.5,
+    reviews: 223,
+    category: 'personal-care',
+    sellerId: 'seller-2',
+    postedDate: '2024-01-15',
+  },
+  {
+    id: 'bc-11',
+    title: 'Essential Oil Set - 6 Bottles',
+    price: 3200,
+    description: 'Aromatherapy essential oil set with 6 different scents. Natural and pure.',
+    fullDescription: 'Complete essential oil set featuring 6 popular scents including lavender, eucalyptus, peppermint, and more. 100% pure and natural oils. Perfect for aromatherapy and relaxation. Brand new, sealed.',
+    location: 'Buner, Khyber Pakhtunkhwa',
+    province: 'Khyber Pakhtunkhwa',
+    city: 'Buner',
+    images: [
+      'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: false,
+    rating: 4.7,
+    reviews: 178,
+    category: 'health-wellness',
+    sellerId: 'seller-3',
+    postedDate: '2024-01-17',
+  },
+  {
+    id: 'bc-12',
+    title: 'Face Mask Set - 5 Sheet Masks',
+    price: 1500,
+    description: 'Hydrating face mask set with 5 different sheet masks. Perfect for skincare routine.',
+    fullDescription: 'Set of 5 hydrating sheet masks with different ingredients. Each mask targets specific skin concerns. Perfect addition to your skincare routine. Brand new, sealed. Suitable for all skin types.',
+    location: 'Karachi, Sindh',
+    province: 'Sindh',
+    city: 'Karachi',
+    images: [
+      'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80',
+    ],
+    image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80',
+    condition: 'New',
+    featured: true,
+    rating: 4.8,
+    reviews: 289,
+    category: 'skincare',
+    sellerId: 'seller-4',
+    postedDate: '2024-01-18',
+  },
+];
+
+// Sort Options
+export const sortOptions = [
+  { value: 'most-relevant', label: 'Most Relevant' },
+  { value: 'newest', label: 'Newest First' },
+  { value: 'oldest', label: 'Oldest First' },
+  { value: 'lowest-price', label: 'Lowest Price' },
+  { value: 'highest-price', label: 'Highest Price' },
+];
+
+// Helper function to get seller by ID
+export const getSellerById = (sellerId) => {
+  return dummySellers.find(seller => seller.id === sellerId) || dummySellers[0];
+};
+
+// Helper function to get related products
+export const getRelatedProducts = (currentProductId, category, limit = 6) => {
+  return beautyCareProducts
+    .filter(p => p.id !== currentProductId && p.category === category)
+    .slice(0, limit);
+};
+
+export { FALLBACK_IMAGE };
+
